@@ -1,0 +1,50 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Listado de Películas - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">📽️ Listado Completo de Películas</h1>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total de películas: {{ peliculas.count }}</h5>
+                
+                {% if peliculas %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Título</th>
+                                <th>Género</th>
+                                <th>Clasificación</th>
+                                <th>Duración (min)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pelicula in peliculas %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ pelicula.titulo }}</td>
+                                <td>{{ pelicula.genero }}</td>
+                                <td>
+                                    <span class="badge bg-primary">{{ pelicula.clasificacion }}</span>
+                                </td>
+                                <td>{{ pelicula.duracion_min }} min</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No hay películas registradas en el sistema.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

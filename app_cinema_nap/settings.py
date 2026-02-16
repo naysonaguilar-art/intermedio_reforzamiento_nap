@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'cine.apps.CineConfig',  # Nueva app para el reforzamiento 03
     'entrada.apps.EntradaConfig',
     'funcion.apps.FuncionConfig',
     'pelicula.apps.PeliculaConfig',

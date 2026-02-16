@@ -1,0 +1,89 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Actualizar Películas - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">🔄 Actualización Masiva de Películas</h1>
+        
+        <!-- Información de la operación -->
+        <div class="card mb-4 border-warning">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">⚙️ Parámetros de Actualización</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Prefijo de género:</strong> <span class="badge bg-primary">{{ prefijo }}</span></p>
+                <p><strong>Nueva clasificación aplicada:</strong> <span class="badge bg-success">{{ nueva_clasificacion }}</span></p>
+                <p class="mb-0"><strong>Películas actualizadas:</strong> {{ peliculas.count }}</p>
+            </div>
+        </div>
+        
+        <!-- Formulario para cambiar clasificación -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" action="">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <label for="nueva_clasificacion" class="form-label">
+                                Cambiar clasificación para películas con género que empiece con "{{ prefijo }}":
+                            </label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="nueva_clasificacion" 
+                                   name="nueva_clasificacion" 
+                                   value="{{ nueva_clasificacion }}" 
+                                   placeholder="Ej: PG-13, R, G">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-danger w-100">Actualizar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Tabla de películas actualizadas -->
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📋 Películas Actualizadas</h5>
+            </div>
+            <div class="card-body">
+                {% if peliculas %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-info">
+                            <tr>
+                                <th>#</th>
+                                <th>Título</th>
+                                <th>Género</th>
+                                <th>Clasificación Actual</th>
+                                <th>Duración (min)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pelicula in peliculas %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ pelicula.titulo }}</strong></td>
+                                <td>{{ pelicula.genero }}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ pelicula.clasificacion }}</span>
+                                </td>
+                                <td>{{ pelicula.duracion_min }} min</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    No hay películas con género que comience con "{{ prefijo }}".
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

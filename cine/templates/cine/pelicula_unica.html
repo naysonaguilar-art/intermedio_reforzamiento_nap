@@ -1,0 +1,77 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Buscar Película Única - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">🔍 Buscar Película Específica</h1>
+        
+        <!-- Formulario de búsqueda -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" action="">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <label for="titulo" class="form-label">Título exacto:</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="titulo" 
+                                   name="titulo" 
+                                   value="{{ titulo }}" 
+                                   placeholder="Ej: Avatar"
+                                   required>
+                        </div>
+                        <div class="col-md-5">
+                            <label for="clasificacion" class="form-label">Clasificación exacta:</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="clasificacion" 
+                                   name="clasificacion" 
+                                   value="{{ clasificacion }}" 
+                                   placeholder="Ej: PG-13"
+                                   required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Resultados -->
+        {% if pelicula %}
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">✅ Película encontrada</h5>
+            </div>
+            <div class="card-body">
+                <h3>{{ pelicula.titulo }}</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th width="200">Género:</th>
+                            <td>{{ pelicula.genero }}</td>
+                        </tr>
+                        <tr>
+                            <th>Clasificación:</th>
+                            <td><span class="badge bg-primary">{{ pelicula.clasificacion }}</span></td>
+                        </tr>
+                        <tr>
+                            <th>Duración:</th>
+                            <td>{{ pelicula.duracion_min }} minutos</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% elif mensaje %}
+        <div class="alert alert-warning">
+            <strong>⚠️ {{ mensaje }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

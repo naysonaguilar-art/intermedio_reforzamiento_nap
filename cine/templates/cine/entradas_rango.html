@@ -1,0 +1,59 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Entradas (Rango) - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">🎫 Entradas - Rango Específico</h1>
+        
+        <div class="alert alert-warning">
+            <strong>⚠️ Slicing aplicado:</strong> Mostrando solo las entradas del índice 4 al 6 (posiciones [4:7])
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                {% if entradas %}
+                <h5 class="card-title mb-3">Entradas en rango [4:7]</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Índice Original</th>
+                                <th>Código</th>
+                                <th>Asiento</th>
+                                <th>Vendido</th>
+                                <th>Fecha de Venta</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entrada in entradas %}
+                            <tr>
+                                <td><span class="badge bg-secondary">{{ forloop.counter|add:"3" }}</span></td>
+                                <td><strong>{{ entrada.codigo }}</strong></td>
+                                <td>
+                                    <span class="badge bg-info">Asiento {{ entrada.asiento }}</span>
+                                </td>
+                                <td>
+                                    {% if entrada.vendido %}
+                                        <span class="badge bg-success">✓ Vendido</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">Disponible</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ entrada.fecha_venta|date:"d/m/Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No hay suficientes entradas para mostrar este rango.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Snacks por Prefijo - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">🍿 Búsqueda de Snacks por Prefijo</h1>
+        
+        <!-- Formulario de búsqueda -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" action="">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <label for="texto" class="form-label">Buscar por inicio del producto:</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="texto" 
+                                   name="texto" 
+                                   value="{{ texto }}" 
+                                   placeholder="Ej: Co (Combo), Ca (Canchita), Re (Refresco)"
+                                   required>
+                            <small class="form-text text-muted">
+                                Ingresa las primeras letras del nombre del producto
+                            </small>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Resultados -->
+        {% if texto %}
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    🔍 Snacks que comienzan con: "{{ texto }}" 
+                    <span class="badge bg-light text-dark">{{ snacks.count }}</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if snacks %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>#</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio Unitario</th>
+                                <th>Entrada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for snack in snacks %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ snack.producto }}</strong></td>
+                                <td><span class="badge bg-info">{{ snack.cantidad }}</span></td>
+                                <td>S/ {{ snack.precio_unitario }}</td>
+                                <td>{{ snack.entrada.codigo }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    No se encontraron snacks que comiencen con "{{ texto }}".
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

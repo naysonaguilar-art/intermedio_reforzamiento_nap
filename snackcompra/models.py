@@ -5,6 +5,7 @@ from entrada.models import Entrada
 class Snackcompra(models.Model):
 
     producto=models.CharField(max_length=200)
+    cantidad=models.IntegerField(default=1)  # Campo agregado
     precio_unitario=models.IntegerField(default=0)
 
     entrada=models.ForeignKey(Entrada, on_delete=models.CASCADE)

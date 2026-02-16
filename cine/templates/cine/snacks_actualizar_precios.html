@@ -1,0 +1,106 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Actualizar Precios Snacks - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">💰 Actualización de Precios de Snacks</h1>
+        
+        <!-- Información de la operación -->
+        <div class="card mb-4 border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">✨ F Expressions - Actualización Directa en BD</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>📊 Precio mínimo filtrado:</strong> 
+                            <span class="badge bg-primary fs-6">S/ {{ min_precio }}</span>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>🎯 Descuento aplicado:</strong> 
+                            <span class="badge bg-danger fs-6">- S/ {{ descuento }}</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="alert alert-info mb-0 mt-2">
+                    <strong>ℹ️ Operación realizada:</strong> Se aplicó un descuento de S/ {{ descuento }} a todos los snacks 
+                    con precio unitario mayor o igual a S/ {{ min_precio }} usando <code>F expressions</code>.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabla de snacks actualizados -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">🍿 Snacks con Precios Actualizados</h5>
+            </div>
+            <div class="card-body">
+                {% if snacks %}
+                <h6 class="mb-3">Total de snacks afectados: 
+                    <span class="badge bg-secondary">{{ snacks.count }}</span>
+                </h6>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>#</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio Actualizado</th>
+                                <th>Entrada (Código)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for snack in snacks %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ snack.producto }}</strong></td>
+                                <td>
+                                    <span class="badge bg-info">{{ snack.cantidad }} unidad(es)</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success fs-6">S/ {{ snack.precio_unitario }}</span>
+                                </td>
+                                <td>{{ snack.entrada.codigo }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot class="table-secondary">
+                            <tr>
+                                <td colspan="5" class="text-end">
+                                    <strong>Descuento total aplicado en esta operación</strong>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    No hay snacks con precio mayor o igual a S/ {{ min_precio }}.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Explicación técnica -->
+        <div class="card mt-4 border-info">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0">🔧 Código ORM Utilizado</h6>
+            </div>
+            <div class="card-body">
+                <pre class="mb-0"><code>from django.db.models import F
+
+# Actualización usando F expression
+Snackcompra.objects.filter(
+    precio_unitario__gte={{ min_precio }}
+).update(
+    precio_unitario=F('precio_unitario') - {{ descuento }}
+)</code></pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

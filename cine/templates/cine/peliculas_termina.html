@@ -1,0 +1,82 @@
+{% extends 'cine/base.html' %}
+
+{% block title %}Películas que terminan con - Cinema NAP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">🎯 Películas que Terminan Con...</h1>
+        
+        <!-- Formulario de búsqueda -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="GET" action="">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <label for="texto" class="form-label">Buscar por final del título:</label>
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="texto" 
+                                   name="texto" 
+                                   value="{{ texto }}" 
+                                   placeholder="Ej: man, wars, story"
+                                   required>
+                            <small class="form-text text-muted">
+                                Busca películas cuyo título termine con este texto
+                            </small>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-warning w-100">Buscar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Resultados -->
+        {% if texto %}
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">
+                    Películas que terminan con: "{{ texto }}" 
+                    <span class="badge bg-dark">{{ peliculas.count }}</span>
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if peliculas %}
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-warning">
+                            <tr>
+                                <th>#</th>
+                                <th>Título</th>
+                                <th>Género</th>
+                                <th>Clasificación</th>
+                                <th>Duración (min)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pelicula in peliculas %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ pelicula.titulo }}</strong></td>
+                                <td>{{ pelicula.genero }}</td>
+                                <td><span class="badge bg-primary">{{ pelicula.clasificacion }}</span></td>
+                                <td>{{ pelicula.duracion_min }} min</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No se encontraron películas cuyo título termine con "{{ texto }}".
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
